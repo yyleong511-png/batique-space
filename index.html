@@ -308,7 +308,7 @@ const L=(file,title,sub,w)=>({src:'file',file,title,sub,w});
 const work=[
  {tag:'Fashion campaign — 2026',name:'Elegantée',credit:'Batique’ Space · New Year campaign',vids:[L('elegantee-campaign','Campaign film','40 sec · 16:9',1),L('elegantee-reel-01','Reel 01','28 sec · 9:16'),L('elegantee-reel-02','Reel 02','16 sec · 9:16'),L('elegantee-bts-01','Behind the scenes 01','15 sec · 9:16'),L('elegantee-bts-02','Behind the scenes 02','26 sec · 9:16')]},
  {tag:'Fashion campaign',name:'Stephanie’s Collection',credit:'Film by Kovy',vids:[D('1S2zUzoMtXRkyBTXYutrqDJ2IiMkrq7Vw','Collection film','40 sec · 16:9',1),D('1mPVUq2-OQRCCDaA8SrrVV9wLgblSVSko','Collection reel','9:16')]},
- {tag:'Music — live performance',name:'HASKBAND — “Asam Girl”',credit:'Film by Kovy · Live at Second Wave',vids:[L('haskband-asam-girl','Performance video','59 sec · 16:9',1),L('haskband-asam-girl-reel','Performance reel','49 sec · 9:16')]},
+ {tag:'Music — live performance',name:'Asam Girl',credit:'Film by Kovy · Live at Second Wave',vids:[L('haskband-asam-girl','Performance video','59 sec · 16:9',1),L('haskband-asam-girl-reel','Performance reel','49 sec · 9:16')]},
  {tag:'Showreel',name:'Nicholas',credit:'Second photographer & videographer',vids:[{src:'yt',id:'Sigvn4bL2t4',title:'Showreel',sub:'YouTube',w:1}]}];
 const thumb=v=>v.src==='file'?`videos/${v.file}.jpg`:v.src==='yt'?`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`:`https://drive.google.com/thumbnail?id=${v.id}&sz=w${v.w?1200:700}`;
 const all=[];
