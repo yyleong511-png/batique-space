@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Batique’ Space</title>
+<meta name="description" content="Batique’ Space — a Kuala Lumpur creative team making campaign films, social reels, product stills and behind-the-scenes content for brands.">
+<meta name="theme-color" content="#FBF7F3">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="hd solid" id="hd" data-fixed="1">
+ <a class="mark" href="index.html">Batique’ <em>Space</em></a>
+ <nav><a href="services.html">Services</a><a href="work.html">Work</a><a href="team.html">Team</a><a href="contact.html" class="on">Contact</a></nav>
+</header>
+<main class="sub"><section class="sec" id="contact">
+ <div class="wrap reveal ct">
+  <div>
+   <p class="lbl">06 — Contact</p>
+   <h2>Commission <em>a shoot.</em></h2>
+   <p class="intro">Tell us about your brand and what you need. We’ll reply with ideas, a shot list and a timeline that fits your launch.</p>
+   <dl>
+    <div><dt>Based in</dt><dd>Kuala Lumpur, Malaysia</dd></div>
+    <div><dt>Best for</dt><dd>Fashion, beauty, lifestyle and product brands</dd></div>
+    <div><dt>Enquiries</dt><dd id="contactLine">Contact details coming soon</dd></div>
+   </dl>
+  </div>
+  <form id="f" novalidate>
+   <div class="row">
+    <label class="fl">Name<input id="n" autocomplete="name"></label>
+    <label class="fl">Brand<input id="b" autocomplete="organization"></label>
+   </div>
+   <div class="row">
+    <label class="fl">Instagram / website<input id="ig" placeholder="@yourbrand"></label>
+    <label class="fl">Timing<select id="t"><option>Not sure yet</option><option>Within a month</option><option>1–2 months</option><option>3 months+</option></select></label>
+   </div>
+   <div class="fl">What do you need?<div class="chips" id="needs"></div></div>
+   <label class="fl">About the project<textarea id="d" placeholder="Product, campaign idea, launch date…"></textarea></label>
+   <button class="btn" type="submit">Create enquiry</button>
+   <p id="msg" aria-live="polite"></p>
+   <div id="out" hidden></div>
+   <button class="btn o" type="button" id="copy" hidden>Copy message</button>
+  </form>
+ </div>
+</section></main>
+<footer>
+ <div class="wrap">
+  <a class="mark" href="index.html">Batique’ <em>Space</em></a>
+  <span>© 2026 Batique’ Space · Kuala Lumpur, Malaysia</span>
+ </div>
+</footer>
+<dialog id="dl" aria-label="Video player"><div class="dlg"><button class="x" id="dx" aria-label="Close">×</button><div class="frm" id="frm"></div><div class="dbar" id="dbar"></div></div></dialog>
+<script src="assets/site.js"></script>
+</body>
+</html>
