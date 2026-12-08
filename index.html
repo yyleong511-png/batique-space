@@ -199,6 +199,7 @@ dialog::backdrop{background:rgba(15,9,8,.92)}
 .frm{position:relative;background:#000;width:min(92vw,calc((100dvh - 150px)*16/9));aspect-ratio:16/9}
 .frm.v{width:min(92vw,calc((100dvh - 150px)*9/16));aspect-ratio:9/16}
 .shield{position:absolute;top:0;right:0;width:84px;height:84px;z-index:2}
+.frm video{position:absolute;inset:0;width:100%;height:100%;background:#000}
 .frm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dbar{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;color:#EFE6DF;font-size:13px}
 .dbar a{border-bottom:1px solid rgba(239,230,223,.4)}
@@ -303,12 +304,13 @@ const team=[
 document.getElementById('tm').innerHTML=team.map(t=>`<li><span class="nm">${t[0]}</span><span class="rl">${t[1]}</span><div class="lk">${t[2].map(l=>`<a href="${l[1]}"${l[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${l[0]}</a>`).join('')}</div></li>`).join('');
 
 const D=(id,title,sub,w)=>({src:'drive',id,title,sub,w});
+const L=(file,title,sub,w)=>({src:'file',file,title,sub,w});
 const work=[
- {tag:'Fashion campaign — 2026',name:'Elegantee',credit:'Batique’ Space · New Year campaign',vids:[D('1XGV7kRi0jLV7-Abv5KGdvMxo_eHYP6ia','Campaign film','16:9',1),D('1bdvv8MlgTRUPtCFe7bbXY53Rs_4F9WzW','Reel 01','9:16'),D('1vMLX8Ug7g3tGFGSE3qoPBWdRlkig1BkE','Reel 02','9:16'),D('17JZkUlA0aTSHLvuskUw3VS1XVh0TaXGT','Behind the scenes 01','9:16'),D('17HqatyLplv0Ol7ruzJLEfiCg1pdGt9K6','Behind the scenes 02','9:16')]},
+ {tag:'Fashion campaign — 2026',name:'Elegantee',credit:'Batique’ Space · New Year campaign',vids:[L('elegantee-campaign','Campaign film','40 sec · 16:9',1),D('1bdvv8MlgTRUPtCFe7bbXY53Rs_4F9WzW','Reel 01','9:16'),D('1vMLX8Ug7g3tGFGSE3qoPBWdRlkig1BkE','Reel 02','9:16'),D('17JZkUlA0aTSHLvuskUw3VS1XVh0TaXGT','Behind the scenes 01','9:16'),D('17HqatyLplv0Ol7ruzJLEfiCg1pdGt9K6','Behind the scenes 02','9:16')]},
  {tag:'Fashion campaign',name:'Stephanie’s Collection',credit:'Film by Kovy',vids:[D('1S2zUzoMtXRkyBTXYutrqDJ2IiMkrq7Vw','Collection film','40 sec · 16:9',1),D('1mPVUq2-OQRCCDaA8SrrVV9wLgblSVSko','Collection reel','9:16')]},
  {tag:'Music — live performance',name:'HASKBAND — “Asam Girl”',credit:'Film by Kovy · Live at Second Wave',vids:[D('1CQgH9-haExRM4kxt3UbIS-3O3RnZWpSg','Performance video','16:9',1),D('1QvMp11Wj5P-wFt6q-wEVvJAO4tIwiKFB','Performance reel','9:16')]},
  {tag:'Showreel',name:'Nicholas',credit:'Second photographer & videographer',vids:[{src:'yt',id:'Sigvn4bL2t4',title:'Showreel',sub:'YouTube',w:1}]}];
-const thumb=v=>v.src==='yt'?`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`:`https://drive.google.com/thumbnail?id=${v.id}&sz=w${v.w?1200:700}`;
+const thumb=v=>v.src==='file'?`videos/${v.file}.jpg`:v.src==='yt'?`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`:`https://drive.google.com/thumbnail?id=${v.id}&sz=w${v.w?1200:700}`;
 const all=[];
 document.getElementById('wk').innerHTML=work.map((p,pi)=>`<div class="pj"><div class="pjh"><div><small>${p.tag}</small><h3>${p.name}</h3></div><p>${p.credit}</p></div><div class="strip" id="s${pi}">${p.vids.map(v=>{all.push(v);return `<button class="vid${v.w?' w':''}" data-i="${all.length-1}" aria-label="Play ${p.name} — ${v.title}"><img src="${thumb(v)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="pl"></span><span class="t"><b>${v.title}</b>${v.sub}</span></button>`}).join('')}</div>${p.vids.length>1?`<div class="nav2"><button data-s="${pi}" data-d="-1" aria-label="Previous">←</button><button data-s="${pi}" data-d="1" aria-label="Next">→</button></div>`:''}</div>`).join('');
 const dl=document.getElementById('dl'),frm=document.getElementById('frm'),dbar=document.getElementById('dbar');
@@ -316,7 +318,7 @@ document.getElementById('wk').addEventListener('click',e=>{
  const n=e.target.closest('.nav2 button');if(n){const s=document.getElementById('s'+n.dataset.s);s.scrollBy({left:n.dataset.d*s.clientWidth*.8,behavior:'smooth'});return}
  const b=e.target.closest('.vid');if(!b)return;const v=all[b.dataset.i];
  const src=v.src==='yt'?`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`:`https://drive.google.com/file/d/${v.id}/preview`;
-  frm.className='frm'+(v.w?'':' v');frm.innerHTML=`<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${v.title}"></iframe>${v.src==='drive'?'<span class="shield"></span>':''}`;
+  frm.className='frm'+(v.w?'':' v');frm.innerHTML=v.src==='file'?`<video src="videos/${v.file}.mp4" poster="videos/${v.file}.jpg" controls autoplay playsinline controlslist="nodownload" disablepictureinpicture></video>`:`<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${v.title}"></iframe>${v.src==='drive'?'<span class="shield"></span>':''}`;
  dbar.textContent=v.title;
  dl.showModal()});
 const close=()=>{dl.close()};
