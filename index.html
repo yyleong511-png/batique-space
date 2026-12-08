@@ -172,25 +172,41 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <style>
-.wk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.tile{grid-column:span 4}
-.tile:first-child{grid-column:span 8;grid-row:span 2}
-.frame{aspect-ratio:4/5;background:var(--soft);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
-.tile:first-child .frame{aspect-ratio:auto;height:calc(100% - 64px);min-height:360px;background:var(--pat) center/cover}
-.tile:first-child .frame::after{content:"";position:absolute;inset:0;background:rgba(30,16,14,.28)}
-.frame i{font:italic 400 22px "Instrument Serif",serif;color:var(--mute);position:relative;z-index:1}
-.tile:first-child .frame i{color:#FBF7F3;font-size:28px}
-.cap{padding-top:14px}
-.cap small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
-.cap h3{font-size:26px;margin-top:6px}
-.more{margin-top:clamp(32px,4vw,48px);font-size:13px;color:var(--mute)}
-@media(max-width:760px){.tile,.tile:first-child{grid-column:span 12;grid-row:auto}.tile:first-child .frame{height:auto;aspect-ratio:4/5;min-height:0}}
+.pj{margin-top:clamp(48px,7vw,88px)}
+.pj:first-of-type{margin-top:0}
+.pjh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:20px}
+.pjh small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.pjh h3{font-size:clamp(34px,4vw,52px)}
+.pjh p{margin:0;font-size:13px;color:var(--mute)}
+.strip{--h:clamp(280px,36vw,440px);display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.vid{flex:none;height:var(--h);aspect-ratio:9/16;scroll-snap-align:start;position:relative;border:0;padding:0;cursor:pointer;background:#1E1714;overflow:hidden;color:#FBF7F3;text-align:left;font:inherit}
+.vid.w{aspect-ratio:16/9}
+.vid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease,opacity .6s;opacity:.92}
+.vid:hover img{transform:scale(1.04);opacity:1}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,12,10,.75))}
+.vid .pl{position:absolute;z-index:1;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:1px solid rgba(251,247,243,.8);display:grid;place-items:center;backdrop-filter:blur(6px);background:rgba(20,12,10,.2);transition:background .3s}
+.vid:hover .pl{background:var(--acc);border-color:var(--acc)}
+.vid .pl::before{content:"";border-left:13px solid #FBF7F3;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.vid .t{position:absolute;z-index:1;left:14px;right:14px;bottom:12px;font-size:13px;line-height:1.35}
+.vid .t b{display:block;font:400 20px/1.1 "Instrument Serif",serif}
+.nav2{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.nav2 button{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.nav2 button:hover{border-color:var(--ink)}
+@media(max-width:600px){.strip{--h:300px}}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;margin:0}
+dialog::backdrop{background:rgba(15,9,8,.92)}
+.dlg{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 20px}
+.frm{position:relative;background:#000;width:min(92vw,calc((100dvh - 150px)*16/9));aspect-ratio:16/9}
+.frm.v{width:min(92vw,calc((100dvh - 150px)*9/16));aspect-ratio:9/16}
+.frm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dbar{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;color:#EFE6DF;font-size:13px}
+.dbar a{border-bottom:1px solid rgba(239,230,223,.4)}
+.x{position:absolute;top:12px;right:14px;width:44px;height:44px;border:1px solid rgba(239,230,223,.4);background:transparent;color:#EFE6DF;font-size:22px;cursor:pointer}
 </style>
 <section class="sec" id="work">
  <div class="wrap reveal">
   <p class="lbl">05 — Work</p>
-  <div class="wk" id="wk"></div>
-  <p class="more">Our first brand campaigns are in production. Finished films, reels and lookbooks will be shown here.</p>
+  <div id="wk"></div>
  </div>
 </section>
 
@@ -263,6 +279,7 @@ footer .mark{color:var(--ink)}
   <span>© 2026 Batique’ Space · Kuala Lumpur, Malaysia</span>
  </div>
 </footer>
+<dialog id="dl" aria-label="Video player"><div class="dlg"><button class="x" id="dx" aria-label="Close">×</button><div class="frm" id="frm"></div><div class="dbar" id="dbar"></div></div></dialog>
 
 <script>
 {
@@ -284,8 +301,28 @@ const team=[
  ['Nicholas','Second Photographer & Videographer',[['Showreel','https://youtu.be/Sigvn4bL2t4']]]];
 document.getElementById('tm').innerHTML=team.map(t=>`<li><span class="nm">${t[0]}</span><span class="rl">${t[1]}</span><div class="lk">${t[2].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></li>`).join('');
 
-const work=[['Fashion — Campaign','New Year Campaign'],['Slow fashion — Content','Brand Collaboration'],['Social','Vertical Reels']];
-document.getElementById('wk').innerHTML=work.map(w=>`<article class="tile"><div class="frame"><i>In production</i></div><div class="cap"><small>${w[0]}</small><h3>${w[1]}</h3></div></article>`).join('');
+const D=(id,title,sub,w)=>({src:'drive',id,title,sub,w});
+const work=[
+ {tag:'Fashion campaign — 2026',name:'Elegantee',credit:'Batique’ Space · New Year campaign',vids:[D('1XGV7kRi0jLV7-Abv5KGdvMxo_eHYP6ia','Campaign film','16:9',1),D('1bdvv8MlgTRUPtCFe7bbXY53Rs_4F9WzW','Reel 01','9:16'),D('1vMLX8Ug7g3tGFGSE3qoPBWdRlkig1BkE','Reel 02','9:16'),D('17JZkUlA0aTSHLvuskUw3VS1XVh0TaXGT','Behind the scenes 01','9:16'),D('17HqatyLplv0Ol7ruzJLEfiCg1pdGt9K6','Behind the scenes 02','9:16')]},
+ {tag:'Fashion campaign',name:'Stephanie’s Collection',credit:'Film by Kovy',vids:[D('1S2zUzoMtXRkyBTXYutrqDJ2IiMkrq7Vw','Collection film','40 sec · 16:9',1),D('1mPVUq2-OQRCCDaA8SrrVV9wLgblSVSko','Collection reel','9:16')]},
+ {tag:'Music — live performance',name:'HASKBAND — “Asam Girl”',credit:'Film by Kovy · Live at Second Wave',vids:[D('1CQgH9-haExRM4kxt3UbIS-3O3RnZWpSg','Performance video','16:9',1),D('1QvMp11Wj5P-wFt6q-wEVvJAO4tIwiKFB','Performance reel','9:16')]},
+ {tag:'Showreel',name:'Nicholas',credit:'Second photographer & videographer',vids:[{src:'yt',id:'Sigvn4bL2t4',title:'Showreel',sub:'YouTube',w:1}]}];
+const thumb=v=>v.src==='yt'?`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`:`https://drive.google.com/thumbnail?id=${v.id}&sz=w${v.w?1200:700}`;
+const all=[];
+document.getElementById('wk').innerHTML=work.map((p,pi)=>`<div class="pj"><div class="pjh"><div><small>${p.tag}</small><h3>${p.name}</h3></div><p>${p.credit}</p></div><div class="strip" id="s${pi}">${p.vids.map(v=>{all.push(v);return `<button class="vid${v.w?' w':''}" data-i="${all.length-1}" aria-label="Play ${p.name} — ${v.title}"><img src="${thumb(v)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="pl"></span><span class="t"><b>${v.title}</b>${v.sub}</span></button>`}).join('')}</div>${p.vids.length>2?`<div class="nav2"><button data-s="${pi}" data-d="-1" aria-label="Previous">←</button><button data-s="${pi}" data-d="1" aria-label="Next">→</button></div>`:''}</div>`).join('');
+const dl=document.getElementById('dl'),frm=document.getElementById('frm'),dbar=document.getElementById('dbar');
+document.getElementById('wk').addEventListener('click',e=>{
+ const n=e.target.closest('.nav2 button');if(n){const s=document.getElementById('s'+n.dataset.s);s.scrollBy({left:n.dataset.d*s.clientWidth*.8,behavior:'smooth'});return}
+ const b=e.target.closest('.vid');if(!b)return;const v=all[b.dataset.i];
+ const src=v.src==='yt'?`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`:`https://drive.google.com/file/d/${v.id}/preview`;
+ const open=v.src==='yt'?`https://youtu.be/${v.id}`:`https://drive.google.com/file/d/${v.id}/view`;
+ frm.className='frm'+(v.w?'':' v');frm.innerHTML=`<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${v.title}"></iframe>`;
+ dbar.innerHTML=`<span>${v.title}</span><a href="${open}" target="_blank" rel="noopener">Open in ${v.src==='yt'?'YouTube':'Google Drive'} ↗</a>`;
+ dl.showModal()});
+const close=()=>{dl.close()};
+dl.addEventListener('close',()=>{frm.innerHTML=''});
+document.getElementById('dx').addEventListener('click',close);
+dl.addEventListener('click',e=>{if(e.target.classList.contains('dlg'))close()});
 
 const needs=['Campaign video','Social reel','Product shots','BTS clips','Full package'];
 document.getElementById('needs').innerHTML=needs.map(n=>`<label><input type="checkbox" value="${n}"><span>${n}</span></label>`).join('');
