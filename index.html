@@ -198,6 +198,7 @@ dialog::backdrop{background:rgba(15,9,8,.92)}
 .dlg{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 20px}
 .frm{position:relative;background:#000;width:min(92vw,calc((100dvh - 150px)*16/9));aspect-ratio:16/9}
 .frm.v{width:min(92vw,calc((100dvh - 150px)*9/16));aspect-ratio:9/16}
+.shield{position:absolute;top:0;right:0;width:84px;height:84px;z-index:2}
 .frm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dbar{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;color:#EFE6DF;font-size:13px}
 .dbar a{border-bottom:1px solid rgba(239,230,223,.4)}
@@ -297,9 +298,9 @@ const team=[
  ['Jesse L','Model & Makeup Artist',[['Model','https://www.instagram.com/keningi1ek_'],['Makeup','https://www.instagram.com/jcl_makeup']]],
  ['Jinn','Model, PR & Art Director',[['Model profile','https://www.instagram.com/jin_ngan']]],
  ['Vee','Photographer & Hairstylist',[['Photography','https://www.behance.net/amishakhaleeda'],['Hair','https://www.instagram.com/99percenthairbyvee']]],
- ['Kovy','Videographer',[['Fashion campaign — film','https://drive.google.com/file/d/1S2zUzoMtXRkyBTXYutrqDJ2IiMkrq7Vw/view'],['Fashion campaign — reel','https://drive.google.com/file/d/1mPVUq2-OQRCCDaA8SrrVV9wLgblSVSko/view'],['Elegantee','https://drive.google.com/drive/folders/1-p87ni1WVH1dUfX_zKXT91lJHqPkViB7'],['HASKBAND — band video','https://drive.google.com/drive/folders/1PlKpdGnsq-seXv5NSK9FfZCORY3hOUXb']]],
+ ['Kovy','Videographer',[['Films — see Work','#work']]],
  ['Nicholas','Second Photographer & Videographer',[['Showreel','https://youtu.be/Sigvn4bL2t4']]]];
-document.getElementById('tm').innerHTML=team.map(t=>`<li><span class="nm">${t[0]}</span><span class="rl">${t[1]}</span><div class="lk">${t[2].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></li>`).join('');
+document.getElementById('tm').innerHTML=team.map(t=>`<li><span class="nm">${t[0]}</span><span class="rl">${t[1]}</span><div class="lk">${t[2].map(l=>`<a href="${l[1]}"${l[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${l[0]}</a>`).join('')}</div></li>`).join('');
 
 const D=(id,title,sub,w)=>({src:'drive',id,title,sub,w});
 const work=[
@@ -315,9 +316,8 @@ document.getElementById('wk').addEventListener('click',e=>{
  const n=e.target.closest('.nav2 button');if(n){const s=document.getElementById('s'+n.dataset.s);s.scrollBy({left:n.dataset.d*s.clientWidth*.8,behavior:'smooth'});return}
  const b=e.target.closest('.vid');if(!b)return;const v=all[b.dataset.i];
  const src=v.src==='yt'?`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`:`https://drive.google.com/file/d/${v.id}/preview`;
- const open=v.src==='yt'?`https://youtu.be/${v.id}`:`https://drive.google.com/file/d/${v.id}/view`;
- frm.className='frm'+(v.w?'':' v');frm.innerHTML=`<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${v.title}"></iframe>`;
- dbar.innerHTML=`<span>${v.title}</span><a href="${open}" target="_blank" rel="noopener">Open in ${v.src==='yt'?'YouTube':'Google Drive'} ↗</a>`;
+  frm.className='frm'+(v.w?'':' v');frm.innerHTML=`<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${v.title}"></iframe>${v.src==='drive'?'<span class="shield"></span>':''}`;
+ dbar.textContent=v.title;
  dl.showModal()});
 const close=()=>{dl.close()};
 dl.addEventListener('close',()=>{frm.innerHTML=''});
