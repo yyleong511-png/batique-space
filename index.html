@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}
    </div>
   </div>
   <div class="facts">
-   <div><b>4</b><span>Creatives, one crew</span></div>
+   <div><b>5</b><span>Creatives, one crew</span></div>
    <div><b>1</b><span>Shoot day, every asset</span></div>
    <div><b>3–4</b><span>Weeks, brief to delivery</span></div>
   </div>
@@ -151,16 +151,21 @@ a{color:inherit;text-decoration:none}
 .tm h2{font-size:clamp(40px,5vw,64px)}
 .tm h2 em{color:var(--acc)}
 .tm ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.tm li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.tm li span:first-child{font:400 clamp(30px,3.4vw,44px)/1 "Instrument Serif",serif}
-.tm li span:last-child{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:right}
+.tm li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tm .nm{font:400 clamp(30px,3.4vw,44px)/1 "Instrument Serif",serif}
+.tm .rl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:right}
+.tm .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
+.tm .lk a{font-size:14px;border-bottom:1px solid var(--line);padding:6px 0 3px;transition:color .3s,border-color .3s}
+.tm .lk a:hover{color:var(--acc);border-color:var(--acc)}
+.tm .lk a::after{content:" ↗";font-size:12px;color:var(--acc)}
+@media(max-width:520px){.tm li{grid-template-columns:1fr}.tm .rl{text-align:left}}
 @media(max-width:760px){.tm{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="team">
  <div class="wrap reveal">
   <p class="lbl">04 — Team</p>
   <div class="tm">
-   <h2>Four creatives, <em>one crew.</em></h2>
+   <h2>Five creatives, <em>one crew.</em></h2>
    <ul id="tm"></ul>
   </div>
  </div>
@@ -271,8 +276,13 @@ document.getElementById('idx').innerHTML=svc.map((s,i)=>`<div class="it"><span c
 const steps=[['Discover','Understand the brand, products and creative goals.'],['Plan','Agree on concept, references, shot list and schedule.'],['Shoot','Capture campaign, social, product and BTS footage.'],['Deliver','Edit and deliver final assets for the approved channels.']];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="st"><span class="n">N°${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
-const team=[['Jesse L','Makeup Artist & Model'],['Jinn','Model'],['Kovy','Videographer'],['Vee','Photographer']];
-document.getElementById('tm').innerHTML=team.map(t=>`<li><span>${t[0]}</span><span>${t[1]}</span></li>`).join('');
+const team=[
+ ['Jesse L','Model & Makeup Artist',[['Model','https://www.instagram.com/keningi1ek_'],['Makeup','https://www.instagram.com/jcl_makeup']]],
+ ['Jinn','Model, PR & Art Director',[['Model profile','https://www.instagram.com/jin_ngan']]],
+ ['Vee','Photographer & Hairstylist',[['Photography','https://www.behance.net/amishakhaleeda'],['Hair','https://www.instagram.com/99percenthairbyvee']]],
+ ['Kovy','Videographer',[['Fashion campaign — film','https://drive.google.com/file/d/1S2zUzoMtXRkyBTXYutrqDJ2IiMkrq7Vw/view'],['Fashion campaign — reel','https://drive.google.com/file/d/1mPVUq2-OQRCCDaA8SrrVV9wLgblSVSko/view'],['Elegantee','https://drive.google.com/drive/folders/1-p87ni1WVH1dUfX_zKXT91lJHqPkViB7'],['HASKBAND — band video','https://drive.google.com/drive/folders/1PlKpdGnsq-seXv5NSK9FfZCORY3hOUXb']]],
+ ['Nicholas','Second Photographer & Videographer',[['Showreel','https://youtu.be/Sigvn4bL2t4']]]];
+document.getElementById('tm').innerHTML=team.map(t=>`<li><span class="nm">${t[0]}</span><span class="rl">${t[1]}</span><div class="lk">${t[2].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></li>`).join('');
 
 const work=[['Fashion — Campaign','New Year Campaign'],['Slow fashion — Content','Brand Collaboration'],['Social','Vertical Reels']];
 document.getElementById('wk').innerHTML=work.map(w=>`<article class="tile"><div class="frame"><i>In production</i></div><div class="cap"><small>${w[0]}</small><h3>${w[1]}</h3></div></article>`).join('');
