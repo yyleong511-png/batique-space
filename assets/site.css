@@ -70,6 +70,10 @@ a{color:inherit;text-decoration:none}
 .it .sp{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:10px;font-family:Inter,sans-serif}
 .it p{margin:0;font-size:15px}
 .it .fo{font-size:13px;color:var(--mute)}
+.it .ex{grid-column:1/-1;margin-top:18px}
+.it .ex .strip{--h:clamp(240px,28vw,340px)}
+.it .soon{margin:0;padding:22px 24px;background:var(--soft);border:1px dashed var(--line);font:italic 400 20px "Instrument Serif",serif;color:var(--mute)}
+.it:hover{background:transparent}
 @media(max-width:860px){.it{grid-template-columns:minmax(0,1fr)}}
 
 
@@ -170,6 +174,10 @@ footer a:hover{color:var(--acc)}
 @media(max-width:760px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-column:1/-1}}
 
 .hd.solid{color:var(--ink)}
+.tbd{border-top:1px solid var(--ink);padding:clamp(56px,9vw,120px) 0;text-align:center}
+.tbd-t{margin:0;font:400 clamp(48px,8vw,104px)/1 "Instrument Serif",serif}
+.tbd-s{margin:18px auto 32px;max-width:44ch;color:var(--mute)}
+.tbd-c{justify-content:center}.tbd-c a{background:var(--ink);color:var(--bg)}.tbd-c a.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .ph2{font-size:clamp(40px,5vw,64px);margin-bottom:clamp(32px,4vw,56px)}.ph2 em{color:var(--acc)}
 body:has(.hd.home){overflow:hidden;height:100svh}
 .hd.home+.cover{height:100svh;min-height:0}
