@@ -6,10 +6,10 @@ const svc=[
  ['Social Media Reel','1× · 15 sec · portrait 9:16','A short, high-impact edit made for vertical viewing and fast social discovery.','Instagram Reels · TikTok · YouTube Shorts'],
  ['Product Shots / Lookbook','Format & quantity agreed','Curated stills of products, styling and collection details. Shot list, photo count and retouching agreed before production.','Online store · social posts · lookbook'],
  ['Behind the Scenes','Short clips · quantity agreed','Real moments from the shoot — preparation, teamwork, details and quick social edits.','Stories · Reels · brand personality']];
-$('idx').innerHTML=svc.map((s,i)=>`<div class="it"><span class="n">0${i+1}</span><h3>${s[0]}<span class="sp">${s[1]}</span></h3><p>${s[2]}</p><span class="fo">${s[3]}</span></div>`).join('');
+$('idx').innerHTML=svc.map((s,i)=>`<div class="it"><h3>${s[0]}<span class="sp">${s[1]}</span></h3><p>${s[2]}</p><span class="fo">${s[3]}</span></div>`).join('');
 
 const steps=[['Discover','Understand the brand, products and creative goals.'],['Plan','Agree on concept, references, shot list and schedule.'],['Shoot','Capture campaign, social, product and BTS footage.'],['Deliver','Edit and deliver final assets for the approved channels.']];
-$('steps').innerHTML=steps.map((s,i)=>`<div class="st"><span class="n">N°${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('steps').innerHTML=steps.map((s,i)=>`<div class="st"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
 const team=[
  ['Jesse L','Model & Makeup Artist',[['Model','https://www.instagram.com/keningi1ek_'],['Makeup','https://www.instagram.com/jcl_makeup']]],
