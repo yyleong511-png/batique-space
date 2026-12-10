@@ -164,6 +164,17 @@ form{display:grid;gap:26px;align-content:start}
 @media(max-width:820px){.ct,.row{grid-template-columns:1fr}}
 
 
+.studios{margin-top:clamp(56px,8vw,96px)}
+.sth{font-size:clamp(34px,4vw,48px);padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.stg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.stc{padding:24px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.stc small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.stc h4{margin:4px 0 2px;font:400 clamp(26px,2.6vw,32px)/1.1 "Instrument Serif",serif}
+.stc p{margin:0;font-size:15px}
+.stc .na{color:var(--mute);font-size:14px}
+.stc a{margin-top:8px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.stc a:hover{color:var(--acc);border-color:var(--acc)}
+@media(max-width:700px){.stg{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) max(5vw,20px) 28px;font-size:14px;color:var(--mute)}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
 .fgrid>div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
