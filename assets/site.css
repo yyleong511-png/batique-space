@@ -124,15 +124,29 @@ a{color:inherit;text-decoration:none}
 .gb.batik span{position:relative;z-index:1;font:400 clamp(22px,3vw,34px)/1 "Kaushan Script","Brush Script MT",cursive;color:#111;align-self:flex-end;margin-bottom:clamp(14px,2vw,22px)}
 .gb.kira{background:radial-gradient(ellipse 45% 120% at 50% 50%,#6FA8DC 0%,#A9CDEB 45%,#FFFFFF 80%)}
 .gb.kira img{height:78%}
-.mg{margin-bottom:clamp(56px,8vw,96px)}
+.mg{margin:0}
+#team{padding-bottom:0}
+.grp{margin:0 calc(50% - 50vw);padding:clamp(28px,4vw,48px) max(5vw,20px) clamp(40px,6vw,72px)}
+.grp .in{max-width:1200px;margin:0 auto}
+.grp.pk{background:#E8559A url(pink-blur.jpg) center/cover}
+.grp.ki{background:url(kira-star.png) no-repeat right max(5vw,20px) top 18%/auto min(62%,520px),radial-gradient(ellipse 80% 70% at 60% 50%,#BFD9F0 0%,#DCEBF7 50%,#F4F9FD 90%)}
+@media(max-width:700px){.grp.ki{background-position:right -30px bottom 10px,center;background-size:auto 220px,auto}}
+.grp .gb{margin-bottom:clamp(24px,3.5vw,40px)}
+.grp.ki .gb.kira{background:radial-gradient(ellipse 45% 120% at 50% 50%,#6FA8DC 0%,#A9CDEB 50%,rgba(255,255,255,0) 85%)}
+.grp.ki .mc{border-top-color:rgba(46,30,26,.12)}
+.grp.pk .mc{border-top-color:rgba(255,255,255,.35)}
+.grp.pk .rl{color:#4E2F27}
+.grp.pk .lk a{border-color:rgba(46,30,26,.3)}
+.grp.pk .lk a::after{color:#2E1E1A}
 .mc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;padding:clamp(24px,3.5vw,44px) 0;border-top:1px solid var(--line)}
 .mc:first-child{border-top:0;padding-top:0}
 .mc:nth-child(even) .pf{order:2}
 .mc .pf{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
-.mc .pf.pk{background:url(pink-blur.jpg) center/cover}
-.mc .pf.st{background:#fff url(kira-star.jpg) center/cover}
-.mc .pf span{margin-bottom:16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85)}
-.mc .pf.st span{color:#8C7A72}
+.mc .pf::before{content:"";position:absolute;left:50%;top:26%;width:30%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.55);transform:translateX(-50%)}
+.mc .pf::after{content:"";position:absolute;left:50%;bottom:-20%;width:66%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.55);transform:translateX(-50%)}
+.mc .pf{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5)}
+.grp.ki .mc .pf{background:rgba(255,255,255,.35);border-color:rgba(255,255,255,.8)}
+.grp.ki .mc .pf::before,.grp.ki .mc .pf::after{background:rgba(255,255,255,.75)}
 .mc .rl{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .mc .nm{font:400 clamp(48px,7vw,96px)/1 "Instrument Serif",serif;margin:10px 0 20px}
 .mc .lk{display:flex;flex-wrap:wrap;gap:4px 18px}
