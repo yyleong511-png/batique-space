@@ -33,7 +33,8 @@ const team=[
  ['Ann','Makeup Artist & Hairstylist',[['KIRA Project','']]]];
 const card=(t,cls)=>`<article class="mc"><div class="pf" role="img" aria-label="Portrait coming soon"></div><div><span class="rl">${t[1]}</span><h3 class="nm">${t[0]}</h3><div class="lk">${t[2].map(l=>l[1]?`<a href="${l[1]}"${/^https?:/.test(l[1])?' target="_blank" rel="noopener"':''}>${l[0]}</a>`:`<span class="tag">${l[0]}</span>`).join('')}</div></div></article>`;
 $('tm').innerHTML=team.filter(t=>t[0]!=='Ann').map(t=>card(t,'pk')).join('');
-$('tmk').innerHTML=team.filter(t=>t[0]==='Ann').map(t=>card(t,'st')).join('');
+const KIRA=['Jesse L','Vee','Ann'];
+$('tmk').innerHTML=KIRA.map(n=>team.find(t=>t[0]===n)).filter(Boolean).map(t=>card(t,'st')).join('');
 
 const dl=$('dl'),frm=$('frm'),dbar=$('dbar');
 document.addEventListener('click',e=>{
