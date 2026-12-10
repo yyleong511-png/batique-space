@@ -62,6 +62,7 @@ f.addEventListener('submit',e=>{e.preventDefault();
 cp.addEventListener('click',()=>{navigator.clipboard.writeText(out.textContent).then(()=>{msg.textContent='Copied.'},()=>{msg.textContent='Select the text above to copy it.'})});
 
 const hd=$('hd');
+const setH=()=>document.documentElement.style.setProperty('--hdh',hd.offsetHeight+'px');setH();addEventListener('resize',setH);
 const onScroll=()=>{if(!hd.dataset.fixed)hd.classList.toggle('solid',scrollY>innerHeight*.6)};onScroll();addEventListener('scroll',onScroll,{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
