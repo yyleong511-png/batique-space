@@ -259,6 +259,15 @@ body:has(.hd.home2){height:100svh;overflow:hidden}
 .ct2 a.d{background:#2E1E1A;color:#FBF7F3}.ct2 a.d:hover{background:#B8246A}
 .ct2 a.o{border:1px solid rgba(46,30,26,.35);color:#2E1E1A}.ct2 a.o:hover{border-color:#B8246A;color:#B8246A}
 @media(max-width:640px){.pa .ln{display:none}}
+.pa .pn{background:#120c0b}
+.pa .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pa .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,.15) 70%)}
+.pa .strip{z-index:1}
+.pa .tg,.pa .ln{color:#FBF7F3}
+.pa .wm{filter:drop-shadow(0 2px 18px rgba(0,0,0,.35))}
+.ct2 a.d{background:#FBF7F3;color:#2E1E1A}.ct2 a.d:hover{background:#E8559A;color:#fff}
+.ct2 a.o{border-color:rgba(251,247,243,.7);color:#FBF7F3}.ct2 a.o:hover{border-color:#E8559A;color:#E8559A}
+@media(max-width:640px){.pa .ln{display:none}}
 .tbd{border-top:1px solid var(--ink);padding:clamp(56px,9vw,120px) 0;text-align:center}
 .tbd-t{margin:0;font:400 clamp(48px,8vw,104px)/1 "Instrument Serif",serif}
 .tbd-s{margin:18px auto 32px;max-width:44ch;color:var(--mute)}
