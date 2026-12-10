@@ -29,8 +29,9 @@ const team=[
  ['Jesse L','Model & Makeup Artist',[['Model','https://www.instagram.com/keningi1ek_'],['Makeup','https://www.instagram.com/jcl_makeup']]],
  ['Jinn','Model, PR & Art Director',[['Model profile','https://www.instagram.com/jin_ngan']]],
  ['Kovy','Videographer',[['Films — see Services','services.html']]],
- ['Nicholas','Second Photographer & Videographer',[['Showreel','https://youtu.be/Sigvn4bL2t4']]]];
-$('tm').innerHTML=team.map(t=>`<li><span class="nm">${t[0]}</span><span class="rl">${t[1]}</span><div class="lk">${t[2].map(l=>`<a href="${l[1]}"${!/^https?:/.test(l[1])?'':' target="_blank" rel="noopener"'}>${l[0]}</a>`).join('')}</div></li>`).join('');
+ ['Nicholas','Second Photographer & Videographer',[['Showreel','https://youtu.be/Sigvn4bL2t4']]],
+ ['Ann','Makeup Artist & Hairstylist',[['KIRA Project','']]]];
+$('tm').innerHTML=team.map(t=>`<li><span class="nm">${t[0]}</span><span class="rl">${t[1]}</span><div class="lk">${t[2].map(l=>l[1]?`<a href="${l[1]}"${!/^https?:/.test(l[1])?'':' target="_blank" rel="noopener"'}>${l[0]}</a>`:`<span class="tag">${l[0]}</span>`).join('')}</div></li>`).join('');
 
 const dl=$('dl'),frm=$('frm'),dbar=$('dbar');
 document.addEventListener('click',e=>{
