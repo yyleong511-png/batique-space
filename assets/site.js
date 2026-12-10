@@ -25,9 +25,9 @@ const steps=[['Discover','Understand the brand, products and creative goals.'],[
 $('steps').innerHTML=steps.map((s,i)=>`<div class="st"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
 const team=[
+ ['Vee','Photographer & Hairstylist',[['Photography','https://www.behance.net/amishakhaleeda'],['Hair','https://www.instagram.com/99percenthairbyvee']]],
  ['Jesse L','Model & Makeup Artist',[['Model','https://www.instagram.com/keningi1ek_'],['Makeup','https://www.instagram.com/jcl_makeup']]],
  ['Jinn','Model, PR & Art Director',[['Model profile','https://www.instagram.com/jin_ngan']]],
- ['Vee','Photographer & Hairstylist',[['Photography','https://www.behance.net/amishakhaleeda'],['Hair','https://www.instagram.com/99percenthairbyvee']]],
  ['Kovy','Videographer',[['Films — see Services','services.html']]],
  ['Nicholas','Second Photographer & Videographer',[['Showreel','https://youtu.be/Sigvn4bL2t4']]]];
 $('tm').innerHTML=team.map(t=>`<li><span class="nm">${t[0]}</span><span class="rl">${t[1]}</span><div class="lk">${t[2].map(l=>`<a href="${l[1]}"${!/^https?:/.test(l[1])?'':' target="_blank" rel="noopener"'}>${l[0]}</a>`).join('')}</div></li>`).join('');
