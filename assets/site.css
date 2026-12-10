@@ -263,6 +263,9 @@ body:has(.hd.home2){height:100svh;overflow:hidden}
 .pa .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pa .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,.15) 70%)}
 .pa .strip{z-index:1}
+.hz{background:#E8559A url(assets/pink-blur.jpg) center/cover}
+.pa{padding-left:0!important;padding-right:0!important}
+.pa .strip{filter:grayscale(1) contrast(.55) brightness(1.75);opacity:1}
 .pa .tg,.pa .ln{color:#FBF7F3}
 .pa .wm{filter:drop-shadow(0 2px 18px rgba(0,0,0,.35))}
 .ct2 a.d{background:#FBF7F3;color:#2E1E1A}.ct2 a.d:hover{background:#E8559A;color:#fff}
