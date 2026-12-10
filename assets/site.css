@@ -74,14 +74,14 @@ a{color:inherit;text-decoration:none}
 .exn{margin:0 0 12px;font-size:13px;font-weight:500;color:#D32F2F}
 .cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:end}
 .cv+.cv{margin-top:56px}
-.cv .big{aspect-ratio:3/4;overflow:hidden;background:var(--soft)}.cv .big img{width:100%;height:100%;object-fit:cover;display:block}
+.cv .pan{display:flex;overflow-x:auto;scrollbar-width:none;aspect-ratio:3/4;background:var(--soft);overscroll-behavior-x:contain}
+.cv .pan::-webkit-scrollbar{display:none}
+.cv .pan img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block}
 .cv .tx small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
 .cv .tx h4{margin:0 0 20px;font:400 clamp(40px,5vw,64px)/1 "Instrument Serif",serif}
-.strip2{display:flex;border:1px solid var(--line)}
-.strip2 button{flex:1;min-width:0;padding:0;border:0;background:none;cursor:pointer;aspect-ratio:3/4;position:relative}
-.strip2 img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55;transition:opacity .3s}
-.strip2 button.on img,.strip2 button:hover img{opacity:1}
-.strip2 button.on{outline:2px solid var(--acc);outline-offset:-2px;z-index:1}
+.strip2{display:flex;border:1px solid var(--line);position:relative;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.strip2 img{flex:1;min-width:0;aspect-ratio:3/4;object-fit:cover;display:block;pointer-events:none}
+.strip2 .win{position:absolute;top:0;bottom:0;left:0;outline:2px solid var(--acc);outline-offset:-2px;box-shadow:0 0 0 9999px rgba(251,247,243,.5);pointer-events:none}
 .cv .tip{margin:10px 0 0;font-size:13px;color:var(--mute)}
 @media(max-width:700px){.cv{grid-template-columns:1fr}}
 .it .ex .strip{--h:clamp(240px,28vw,340px)}
