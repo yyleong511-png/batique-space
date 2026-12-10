@@ -172,6 +172,8 @@ form{display:grid;gap:26px;align-content:start}
 .stc h4{margin:4px 0 2px;font:400 clamp(26px,2.6vw,32px)/1.1 "Instrument Serif",serif}
 .stc p{margin:0;font-size:15px}
 .stc .na{color:var(--mute);font-size:14px}
+.stc.off{opacity:.45;filter:grayscale(1)}
+.stc.off small{color:var(--mute)}
 .stc a{margin-top:8px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:2px}
 .stc a:hover{color:var(--acc);border-color:var(--acc)}
 @media(max-width:700px){.stg{grid-template-columns:1fr}}
