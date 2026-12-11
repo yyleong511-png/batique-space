@@ -267,6 +267,7 @@ body:has(.hd.home2){height:100svh;overflow:hidden}
 @keyframes hzflow{to{background-position:220px 0}}
 .pa{padding:calc(var(--hdh,74px) + clamp(22px,3.5vw,44px)) clamp(22px,3.5vw,44px) clamp(22px,3.5vw,44px)!important}
 .pa .strip{display:none!important}
+.hd .mark{display:flex;align-items:center}.mklogo{display:block;height:clamp(30px,3.2vw,40px);width:auto}
 .pa .pn{box-shadow:0 10px 40px rgba(46,30,26,.35)}
 .hd.solid,.hd.solid.home2{background:#FBE9EC!important;border-color:#F3D3DA}
 .pa .tg,.pa .ln{color:#FBF7F3}
