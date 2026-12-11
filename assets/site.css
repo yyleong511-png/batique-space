@@ -263,10 +263,12 @@ body:has(.hd.home2){height:100svh;overflow:hidden}
 .pa .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pa .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,.15) 70%)}
 .pa .strip{z-index:1}
-.hz{background:#fff}
+.hz{background:#E8559A url(pattern.jpg) 0 0/220px;animation:hzflow 60s linear infinite}
+@keyframes hzflow{to{background-position:220px 0}}
+.pa{padding:calc(var(--hdh,74px) + clamp(22px,3.5vw,44px)) clamp(22px,3.5vw,44px) clamp(22px,3.5vw,44px)!important}
+.pa .strip{display:none!important}
+.pa .pn{box-shadow:0 10px 40px rgba(46,30,26,.35)}
 .hd.solid,.hd.solid.home2{background:#FBE9EC!important;border-color:#F3D3DA}
-.pa{padding-left:0!important;padding-right:0!important}
-.pa .strip{opacity:1}
 .pa .tg,.pa .ln{color:#FBF7F3}
 .pa .wm{filter:drop-shadow(0 2px 18px rgba(0,0,0,.35))}
 .ct2 a.d{background:#FBF7F3;color:#2E1E1A}.ct2 a.d:hover{background:#E8559A;color:#fff}
