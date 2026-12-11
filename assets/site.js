@@ -28,7 +28,7 @@ const team=[
  ['Vee','Photographer & Hairstylist',[['Photography','https://www.behance.net/amishakhaleeda'],['Hair','https://www.instagram.com/99percenthairbyvee']]],
  ['Jesse L','Model & Makeup Artist',[['Model','https://www.instagram.com/keningi1ek_'],['Makeup','https://www.instagram.com/jcl_makeup']]],
  ['Jinn','Model, PR & Art Director',[['Model profile','https://www.instagram.com/jin_ngan']]],
- ['Kovy','Videographer',[['Films (see Services)','services.html']]],
+ ['Kovy','Videographer',[['Portfolio','services.html']]],
  ['Nicholas','Second Photographer & Videographer',[['Showreel','https://youtu.be/Sigvn4bL2t4']]],
  ['Ann','Makeup Artist & Hairstylist',[['KIRA Project','']]]];
 const card=(t,cls)=>`<article class="mc"><div class="pf" role="img" aria-label="Portrait coming soon"></div><div><span class="rl">${t[1]}</span><h3 class="nm">${t[0]}</h3><div class="lk">${t[2].map(l=>l[1]?`<a href="${l[1]}"${/^https?:/.test(l[1])?' target="_blank" rel="noopener"':''}>${l[0]}</a>`:`<span class="tag">${l[0]}</span>`).join('')}</div></div></article>`;
