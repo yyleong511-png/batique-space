@@ -31,7 +31,7 @@ const team=[
  ['Kovy','Videographer',[['Portfolio','services.html']]],
  ['Nicholas','Second Photographer & Videographer',[['Showreel','https://youtu.be/Sigvn4bL2t4']]],
  ['Ann','Makeup Artist & Hairstylist',[['Instagram','https://www.instagram.com/glam4yourstyle'],['KIRA Project','']]]];
-const PH={'Kovy':'team/kovy.jpg','Nicholas':'team/nicholas.jpg'};
+const PH={'Kovy':'team/kovy-v2.jpg','Nicholas':'team/nicholas.jpg'};
 const card=(t,cls)=>`<article class="mc">${PH[t[0]]?`<div class="pf ph" role="img" aria-label="${t[0]}" style="background-image:url(${PH[t[0]]})"></div>`:`<div class="pf" role="img" aria-label="Portrait coming soon"></div>`}<div><span class="rl">${t[1]}</span><h3 class="nm">${t[0]}</h3><div class="lk">${t[2].map(l=>l[1]?`<a href="${l[1]}"${/^https?:/.test(l[1])?' target="_blank" rel="noopener"':''}>${l[0]}</a>`:`<span class="tag">${l[0]}</span>`).join('')}</div></div></article>`;
 $('tm').innerHTML=team.filter(t=>t[0]!=='Ann').map(t=>card(t,'pk')).join('');
 const KIRA=['Jesse L','Vee','Ann'];
